@@ -1,0 +1,1401 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Leading Digital – 100 MCQ Practice</title>
+  <style>
+    :root{--bg:#0f172a;--card:#111827;--ink:#e5e7eb;--muted:#9ca3af;--accent:#10b981;}
+    *{box-sizing:border-box} body{margin:0;background:linear-gradient(135deg,#0b1220,#111827);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}
+    .wrap{max-width:980px;margin:32px auto;padding:16px}
+    .card{background:rgba(17,24,39,.85);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px;color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+    h1{margin:0 0 8px;font-size:28px}
+    .sub{color:var(--muted);margin-bottom:18px;line-height:1.6}
+    .controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 20px}
+    button{border:none;border-radius:12px;padding:10px 16px;cursor:pointer}
+    .primary{background:var(--accent);color:#022c22;font-weight:700}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,.15);color:var(--ink)}
+    .q{padding:16px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);margin:12px 0}
+    .q h3{margin:0 0 10px;font-size:18px}
+    .opt{display:flex;gap:10px;align-items:flex-start;margin:8px 0;padding:8px;border-radius:10px;border:1px dashed transparent}
+    .opt input{margin-top:4px;accent-color:var(--accent)}
+    .opt label{flex:1;cursor:pointer}
+    .opt.correct{border-color:rgba(16,185,129,.6);background:rgba(16,185,129,.08)}
+    .opt.wrong{border-color:rgba(239,68,68,.6);background:rgba(239,68,68,.08)}
+    .ex{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.6}
+    .tags{font-size:12px;color:#a7f3d0}
+    .score{font-weight:800}
+    .hidden{display:none}
+    .foot{margin-top:8px;color:var(--muted);font-size:12px}
+    .progress{height:8px;border-radius:999px;background:#1f2937;overflow:hidden;margin:10px 0 6px}
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#22d3ee);width:0%}
+    .filter{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+    select{background:#0b1220;color:var(--ink);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:8px 10px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Leading Digital — 100 MCQs (English)</h1>
+      <div class="sub">
+        Covers the book’s key ideas: <b>Digital capabilities</b> (customer experience, operations, business models) and <b>Leadership capabilities</b> (vision, engagement, governance, technology leadership), plus the leader’s playbook (frame, focus, mobilize, sustain).<br/>
+        <small>Tip: use the <b>Filter by Chapter</b> to study in sections. Shuffle randomizes both questions and options.</small>
+      </div>
+
+      <div class="progress"><i id="bar"></i></div>
+      <div id="meta" class="sub"></div>
+
+      <div class="filter">
+        <label>Filter by Chapter: 
+          <select id="chapterFilter">
+            <option value="*">All chapters</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="controls">
+        <button class="primary" id="btnStart">Shuffle / Restart</button>
+        <button class="ghost" id="btnSubmit">Grade & Show Explanations</button>
+        <button class="ghost" id="btnShowAns">Reveal Correct Answers</button>
+        <button class="ghost" id="btnReset">Clear Selections</button>
+      </div>
+
+      <div id="quiz"></div>
+
+      <div id="result" class="q hidden">
+        <h3>Result</h3>
+        <div>Your score: <span class="score" id="score">0</span> / <span id="total">0</span></div>
+        <div class="ex">Scroll up to review each explanation.</div>
+      </div>
+
+      <div class="foot">
+        Built from the core arguments and structure of <i>Leading Digital</i> (HBR Press): Digital Masters average ~<b>+26% profitability</b> and ~<b>+9% revenue generation efficiency</b> vs. peers, driven by the combination of digital and leadership capabilities; Part I (what), Part II (how), Part III (leader’s playbook).
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+  {
+    "t": "Digital Masters excel at which TWO capability dimensions?",
+    "a": [
+      "Digital capabilities and leadership capabilities",
+      "Marketing capabilities and R&D capabilities",
+      "Cost control and outsourcing",
+      "Sourcing and procurement"
+    ],
+    "c": 0,
+    "e": "They build digital capabilities (customers, operations, business models) and leadership capabilities (vision, governance, engagement, tech leadership).",
+    "tags": "Ch1 • What is Digital Mastery?"
+  },
+  {
+    "t": "Which statement best reflects the book’s core message?",
+    "a": [
+      "Technology changes business when led deliberately from the top",
+      "Adopting the newest tools is enough to win",
+      "Only tech companies can be Digital Masters",
+      "Transformation can be delegated to IT alone"
+    ],
+    "c": 0,
+    "e": "Top‑down leadership plus organization‑wide engagement is central to real transformation.",
+    "tags": "Ch1 • What is Digital Mastery?"
+  },
+  {
+    "t": "According to the research, Digital Masters are about how much more profitable than peers?",
+    "a": [
+      "+26%",
+      "+9%",
+      "+5%",
+      "+40%"
+    ],
+    "c": 0,
+    "e": "The study reports ~+26% profitability and ~+9% higher revenue generation efficiency.",
+    "tags": "Ch1 • What is Digital Mastery?"
+  },
+  {
+    "t": "Revenue generation efficiency is commonly measured as:",
+    "a": [
+      "Revenue per employee or fixed‑asset turnover",
+      "EBITDA margin only",
+      "Ad spend as % of revenue",
+      "Number of mobile apps shipped"
+    ],
+    "c": 0,
+    "e": "Efficiency shows how well existing assets generate revenue.",
+    "tags": "Ch1 • What is Digital Mastery?"
+  },
+  {
+    "t": "The ‘what’ of digital mastery refers to:",
+    "a": [
+      "Investments in customer experience, operations, and business models",
+      "Hiring more data scientists only",
+      "Purchasing cloud services",
+      "Benchmarking competitors"
+    ],
+    "c": 0,
+    "e": "Part I covers the ‘what’: the three digital capability areas.",
+    "tags": "Ch1 • What is Digital Mastery?"
+  },
+  {
+    "t": "The ‘how’ of digital mastery refers to:",
+    "a": [
+      "Leadership capabilities like vision, governance, engagement, and tech leadership",
+      "Growing the salesforce",
+      "Reducing IT budgets",
+      "Centralizing finance"
+    ],
+    "c": 0,
+    "e": "Part II covers the ‘how’: leadership capabilities that drive change.",
+    "tags": "Ch1 • What is Digital Mastery?"
+  },
+  {
+    "t": "The book’s empirical base focuses on:",
+    "a": [
+      "Large firms in traditional industries worldwide",
+      "Only Silicon Valley start‑ups",
+      "Government agencies only",
+      "Small SMB retailers in one country"
+    ],
+    "c": 0,
+    "e": "The study excluded big tech and start‑ups to focus on the other 90%+ of the economy.",
+    "tags": "Ch1 • What is Digital Mastery?"
+  },
+  {
+    "t": "A key principle from the Introduction is:",
+    "a": [
+      "We haven’t seen anything yet—the next decade will bring deeper digital change",
+      "Digital is over‑hyped and slowing down",
+      "Only customer apps matter",
+      "Transformation is one‑and‑done"
+    ],
+    "c": 0,
+    "e": "The authors argue the pace and breadth of digital impact will accelerate.",
+    "tags": "Ch1 • What is Digital Mastery?"
+  },
+  {
+    "t": "Customer experience transformation goes beyond websites to:",
+    "a": [
+      "Orchestrate end‑to‑end journeys across channels",
+      "Run a one‑time campaign",
+      "Replace call centers fully",
+      "Outsource marketing"
+    ],
+    "c": 0,
+    "e": "It integrates mobile, social, analytics, and operations to shape journeys.",
+    "tags": "Ch2 • Customer Experience"
+  },
+  {
+    "t": "A common stepwise pattern in CX initiatives is:",
+    "a": [
+      "Substitution → Extension → Transformation",
+      "Benchmark → Outsource → Standardize",
+      "Pilot → Cancel → Reboot",
+      "App → Website → Kiosk"
+    ],
+    "c": 0,
+    "e": "Firms first digitize existing steps, then extend, then redefine journeys.",
+    "tags": "Ch2 • Customer Experience"
+  },
+  {
+    "t": "Analytics in CX primarily enables:",
+    "a": [
+      "Personalization and better decisions across touchpoints",
+      "Cutting all human service roles",
+      "Eliminating physical channels",
+      "Only vanity metrics"
+    ],
+    "c": 0,
+    "e": "Data fuels segmentation, offers, service recovery, and dynamic flows.",
+    "tags": "Ch2 • Customer Experience"
+  },
+  {
+    "t": "Which is the best example of CX ‘transformation’?",
+    "a": [
+      "Designing a new data‑driven journey that changes how value is delivered",
+      "Translating brochures into an app",
+      "Adding a chatbot without process change",
+      "Posting more on social media"
+    ],
+    "c": 0,
+    "e": "Transformation redefines the value and interactions, not just channel swaps.",
+    "tags": "Ch2 • Customer Experience"
+  },
+  {
+    "t": "A frequent barrier to CX change is:",
+    "a": [
+      "Siloed ownership of channels and data",
+      "Too many design workshops",
+      "Excess customer feedback",
+      "Over‑investment in journey mapping"
+    ],
+    "c": 0,
+    "e": "Broken ownership blocks seamless journeys and consistent decisions.",
+    "tags": "Ch2 • Customer Experience"
+  },
+  {
+    "t": "Which KPI best aligns with CX improvement?",
+    "a": [
+      "NPS/retention uplift tied to economic outcomes",
+      "Raw page views",
+      "Number of releases only",
+      "Training hours spent"
+    ],
+    "c": 0,
+    "e": "Link experience metrics to business results (retention, share, CLV).",
+    "tags": "Ch2 • Customer Experience"
+  },
+  {
+    "t": "Mobile enables CX primarily by:",
+    "a": [
+      "Embedding context (location, time) into moments of need",
+      "Replacing strategy documents",
+      "Reducing compliance costs only",
+      "Forcing customers to self‑serve"
+    ],
+    "c": 0,
+    "e": "Contextual computing supports timely service and conversion.",
+    "tags": "Ch2 • Customer Experience"
+  },
+  {
+    "t": "Social listening helps organizations to:",
+    "a": [
+      "Hear authentic voice‑of‑customer outside formal surveys",
+      "Replace product R&D fully",
+      "Avoid regulation",
+      "Eliminate negative feedback"
+    ],
+    "c": 0,
+    "e": "Listening communities can surface pain points and opportunities.",
+    "tags": "Ch2 • Customer Experience"
+  },
+  {
+    "t": "A practical governance move for CX is to:",
+    "a": [
+      "Create journey owners with cross‑silo authority",
+      "Let each channel optimize locally",
+      "Maximize vanity metrics",
+      "Avoid architectural standards"
+    ],
+    "c": 0,
+    "e": "Journey ownership and cross‑functional KPIs align the org to customers.",
+    "tags": "Ch2 • Customer Experience"
+  },
+  {
+    "t": "Digital in operations often breaks classic trade‑offs by:",
+    "a": [
+      "Improving efficiency and agility simultaneously",
+      "Focusing only on cost cuts",
+      "Eliminating all human roles",
+      "Abandoning standardization"
+    ],
+    "c": 0,
+    "e": "Data, automation, and visibility let firms achieve both efficiency and flexibility.",
+    "tags": "Ch3 • Operations"
+  },
+  {
+    "t": "An example of ‘extension’ in operations is:",
+    "a": [
+      "Digitally augmenting existing processes to extend capability",
+      "Building a separate start‑up",
+      "Stopping continuous improvement",
+      "Only replacing hardware"
+    ],
+    "c": 0,
+    "e": "Extension improves today’s process without a full redesign.",
+    "tags": "Ch3 • Operations"
+  },
+  {
+    "t": "A hallmark of operational transformation is:",
+    "a": [
+      "Redefinition of how work is done, often via automation and analytics",
+      "A new logo",
+      "A marketing campaign",
+      "Annual budgeting tweaks"
+    ],
+    "c": 0,
+    "e": "Transformation changes the process logic, not just its tools.",
+    "tags": "Ch3 • Operations"
+  },
+  {
+    "t": "Embedded devices (IoT) in operations primarily provide:",
+    "a": [
+      "Real‑time data for control and optimization",
+      "Better TV ads",
+      "New corporate colors",
+      "Less transparency"
+    ],
+    "c": 0,
+    "e": "Sensors and telemetry enable predictive maintenance and flow optimization.",
+    "tags": "Ch3 • Operations"
+  },
+  {
+    "t": "Process visibility across the value chain enables:",
+    "a": [
+      "Fewer stockouts and faster cycle times",
+      "Higher brand awareness only",
+      "More meetings",
+      "Worse safety records"
+    ],
+    "c": 0,
+    "e": "Visibility reduces variability and improves service levels.",
+    "tags": "Ch3 • Operations"
+  },
+  {
+    "t": "A common pitfall in ops digitization is to:",
+    "a": [
+      "Automate waste without redesigning the process",
+      "Map value streams",
+      "Pilot digital twins",
+      "Link KPIs to customer value"
+    ],
+    "c": 0,
+    "e": "Lean first; then automate the right things.",
+    "tags": "Ch3 • Operations"
+  },
+  {
+    "t": "The role of standard platforms in operations is to:",
+    "a": [
+      "Provide reusable services, data models, and automation enablers",
+      "Force one app for all cases",
+      "Eliminate local innovation",
+      "Avoid cybersecurity"
+    ],
+    "c": 0,
+    "e": "Platforms enable speed with control.",
+    "tags": "Ch3 • Operations"
+  },
+  {
+    "t": "Which measure best reflects operational performance uplift?",
+    "a": [
+      "Throughput/time to serve, defect rates, OEE",
+      "Instagram followers",
+      "Conference attendance",
+      "Email volume"
+    ],
+    "c": 0,
+    "e": "Choose operational KPIs, not vanity metrics.",
+    "tags": "Ch3 • Operations"
+  },
+  {
+    "t": "Data governance in ops is crucial because:",
+    "a": [
+      "Decisions depend on consistent, trusted data across systems",
+      "It increases email traffic",
+      "It reduces analytics use",
+      "It hides process problems"
+    ],
+    "c": 0,
+    "e": "Common definitions and lineage prevent conflicting decisions.",
+    "tags": "Ch3 • Operations"
+  },
+  {
+    "t": "Business‑model innovation can involve:",
+    "a": [
+      "Reconfiguring delivery, adding services, or creating data‑driven offerings",
+      "Only price cuts",
+      "Rebranding only",
+      "Moving offices"
+    ],
+    "c": 0,
+    "e": "Digital allows new value propositions and revenue mechanisms.",
+    "tags": "Ch4 • Business Models"
+  },
+  {
+    "t": "A tell‑tale sign to rethink the model is:",
+    "a": [
+      "Emergence of new entrants or customer behavior shifts",
+      "Stable markets",
+      "Fewer complaints",
+      "High margins with no change"
+    ],
+    "c": 0,
+    "e": "Watch for disruption signals and unmet digital expectations.",
+    "tags": "Ch4 • Business Models"
+  },
+  {
+    "t": "A platform play often hinges on:",
+    "a": [
+      "Network effects between producers and consumers",
+      "Owning all physical assets",
+      "Avoiding APIs",
+      "Restricting partners"
+    ],
+    "c": 0,
+    "e": "Ecosystems grow when participants benefit from each other.",
+    "tags": "Ch4 • Business Models"
+  },
+  {
+    "t": "Data monetization typically requires:",
+    "a": [
+      "Clear use cases, consent/ethics, and scalable pipelines",
+      "Scraping without consent",
+      "One‑off dashboards",
+      "Ignoring privacy"
+    ],
+    "c": 0,
+    "e": "Value with trust and repeatability, not ad‑hoc extracts.",
+    "tags": "Ch4 • Business Models"
+  },
+  {
+    "t": "Experimentation in business models should be:",
+    "a": [
+      "Iterative with fast learning and stage‑gates",
+      "Secret with no metrics",
+      "Waterfall only",
+      "Purely qualitative"
+    ],
+    "c": 0,
+    "e": "Treat new models as experiments with milestones and kill criteria.",
+    "tags": "Ch4 • Business Models"
+  },
+  {
+    "t": "A risk when adding digital services is:",
+    "a": [
+      "Cannibalizing legacy offerings",
+      "Too many hypotheses tested",
+      "Clear value metrics",
+      "Open APIs"
+    ],
+    "c": 0,
+    "e": "Plan migrations and pricing to manage cannibalization.",
+    "tags": "Ch4 • Business Models"
+  },
+  {
+    "t": "A strong indicator of product‑to‑service shift is:",
+    "a": [
+      "Customers pay for outcomes vs. ownership",
+      "More brochures",
+      "More variants",
+      "Less data collection"
+    ],
+    "c": 0,
+    "e": "Outcomes‑based models tie revenue to results.",
+    "tags": "Ch4 • Business Models"
+  },
+  {
+    "t": "A practical tool to explore new models:",
+    "a": [
+      "Business model canvas linked to data/tech assumptions",
+      "More status meetings",
+      "Random brainstorming",
+      "Copying competitors blindly"
+    ],
+    "c": 0,
+    "e": "Canvas + explicit tech/data enablers keep learning disciplined.",
+    "tags": "Ch4 • Business Models"
+  },
+  {
+    "t": "A transformative digital vision should:",
+    "a": [
+      "Set bold outcomes and where to play, not just tools",
+      "List preferred vendors only",
+      "Be a one‑page slogan",
+      "Focus on IT tickets"
+    ],
+    "c": 0,
+    "e": "Vision expresses ambition and strategic choices.",
+    "tags": "Ch5 • Digital Vision"
+  },
+  {
+    "t": "An incremental vision usually leads to:",
+    "a": [
+      "Incremental results",
+      "Breakthrough outcomes",
+      "Culture change by itself",
+      "Immediate cost parity"
+    ],
+    "c": 0,
+    "e": "Aim small → get small.",
+    "tags": "Ch5 • Digital Vision"
+  },
+  {
+    "t": "A good vision clarifies:",
+    "a": [
+      "What to transform and why (customers, ops, model)",
+      "Which snacks are in the pantry",
+      "Color themes for the app",
+      "The travel policy"
+    ],
+    "c": 0,
+    "e": "Tie ambition to value creation domains.",
+    "tags": "Ch5 • Digital Vision"
+  },
+  {
+    "t": "Executive storytelling matters because:",
+    "a": [
+      "It mobilizes belief and aligns meaning",
+      "It replaces budgets",
+      "It eliminates risk",
+      "It automates analytics"
+    ],
+    "c": 0,
+    "e": "Compelling narratives connect strategy to daily work.",
+    "tags": "Ch5 • Digital Vision"
+  },
+  {
+    "t": "A red flag in a draft vision is:",
+    "a": [
+      "Tool‑lists without business outcomes",
+      "Outcome metrics",
+      "Customer archetypes",
+      "Strategic domains"
+    ],
+    "c": 0,
+    "e": "Avoid ‘tech for tech’s sake’.",
+    "tags": "Ch5 • Digital Vision"
+  },
+  {
+    "t": "Vision scope should be:",
+    "a": [
+      "Cross‑silo with staged waves",
+      "Limited to one team forever",
+      "Vendor‑dictated",
+      "Undefined"
+    ],
+    "c": 0,
+    "e": "Think enterprise‑wide but phase the journey.",
+    "tags": "Ch5 • Digital Vision"
+  },
+  {
+    "t": "To pressure‑test a vision, leaders should:",
+    "a": [
+      "Run outside‑in tests with customers and market data",
+      "Hide it from stakeholders",
+      "Skip financials",
+      "Ban dissent"
+    ],
+    "c": 0,
+    "e": "Validate desirability, feasibility, viability.",
+    "tags": "Ch5 • Digital Vision"
+  },
+  {
+    "t": "A common trap when crafting vision:",
+    "a": [
+      "Assuming digital automatically reduces costs",
+      "Clarifying value pathways",
+      "Defining guardrails",
+      "Identifying capabilities needed"
+    ],
+    "c": 0,
+    "e": "Digital can add cost/complexity unless designed well.",
+    "tags": "Ch5 • Digital Vision"
+  },
+  {
+    "t": "Which checkpoint fits the chapter?",
+    "a": [
+      "Define target experiences, operating principles, and model bets",
+      "Finalize color palette",
+      "Freeze architecture for 5 years",
+      "Start with vendor demos"
+    ],
+    "c": 0,
+    "e": "Turn aspirations into coherent target‑state choices.",
+    "tags": "Ch5 • Digital Vision"
+  },
+  {
+    "t": "Engagement at scale means:",
+    "a": [
+      "Energizing employees to co‑create the change",
+      "Announcing and forgetting",
+      "Relying only on consultants",
+      "Only training IT"
+    ],
+    "c": 0,
+    "e": "People make the change real across functions and sites.",
+    "tags": "Ch6 • Engagement at Scale"
+  },
+  {
+    "t": "‘Earn the right to engage’ implies leaders should:",
+    "a": [
+      "Deliver early wins and credibility",
+      "Skip pilots",
+      "Demand instant compliance",
+      "Delay value proof"
+    ],
+    "c": 0,
+    "e": "Momentum and trust enable broader change.",
+    "tags": "Ch6 • Engagement at Scale"
+  },
+  {
+    "t": "Which mechanism helps spread new behaviors?",
+    "a": [
+      "Communities of practice and change networks",
+      "Long email blasts",
+      "Secret committees",
+      "Solo heroics"
+    ],
+    "c": 0,
+    "e": "Peer communities propagate methods and norms.",
+    "tags": "Ch6 • Engagement at Scale"
+  },
+  {
+    "t": "A good engagement metric is:",
+    "a": [
+      "Adoption/usage tied to outcomes",
+      "Number of posters",
+      "Hours of presentation",
+      "Budget spent"
+    ],
+    "c": 0,
+    "e": "Measure real behavior change and business impact.",
+    "tags": "Ch6 • Engagement at Scale"
+  },
+  {
+    "t": "Learning loops in engagement rely on:",
+    "a": [
+      "Frequent feedback and iteration",
+      "One‑time training",
+      "Annual surveys only",
+      "Ignoring resistance"
+    ],
+    "c": 0,
+    "e": "Short cycles surface issues early.",
+    "tags": "Ch6 • Engagement at Scale"
+  },
+  {
+    "t": "Role‑modeling by leaders matters because:",
+    "a": [
+      "People copy what they see more than what they hear",
+      "It replaces governance",
+      "It reduces need for design",
+      "It automates DevOps"
+    ],
+    "c": 0,
+    "e": "Visible practice beats slogans.",
+    "tags": "Ch6 • Engagement at Scale"
+  },
+  {
+    "t": "Story capture (case libraries) helps by:",
+    "a": [
+      "Scaling local wins across the enterprise",
+      "Creating bureaucracy",
+      "Limiting innovation",
+      "Avoiding measurement"
+    ],
+    "c": 0,
+    "e": "Codify and share what works.",
+    "tags": "Ch6 • Engagement at Scale"
+  },
+  {
+    "t": "A sign of weak engagement is:",
+    "a": [
+      "Shadow systems and workarounds proliferate",
+      "Teams partner early",
+      "Clear sponsorship",
+      "Transparent KPIs"
+    ],
+    "c": 0,
+    "e": "Workarounds indicate misfit with reality.",
+    "tags": "Ch6 • Engagement at Scale"
+  },
+  {
+    "t": "Governance provides:",
+    "a": [
+      "Guardrails and steering to keep transformation on track",
+      "Extra meetings only",
+      "Vendor management only",
+      "PR announcements"
+    ],
+    "c": 0,
+    "e": "It aligns decisions, priorities, and pace across silos.",
+    "tags": "Ch7 • Governance"
+  },
+  {
+    "t": "Which role is often pivotal in digital governance?",
+    "a": [
+      "Chief Digital Officer or equivalent forum",
+      "Facilities manager only",
+      "External auditor only",
+      "No single owner"
+    ],
+    "c": 0,
+    "e": "CDO/steering groups orchestrate cross‑enterprise initiatives.",
+    "tags": "Ch7 • Governance"
+  },
+  {
+    "t": "A practical governance artifact:",
+    "a": [
+      "Decision rights matrix and funding model",
+      "Team T‑shirts",
+      "Unlimited backlog",
+      "Untracked pilots"
+    ],
+    "c": 0,
+    "e": "Clarity on who decides, how money flows, and guardrails.",
+    "tags": "Ch7 • Governance"
+  },
+  {
+    "t": "Tiered portfolio governance helps to:",
+    "a": [
+      "Balance horizon‑1 delivery with horizon‑2/3 bets",
+      "Only fund BAU",
+      "Ban experiments",
+      "Freeze architecture"
+    ],
+    "c": 0,
+    "e": "Different cadences and risk profiles need different gates.",
+    "tags": "Ch7 • Governance"
+  },
+  {
+    "t": "Architecture standards in governance are for:",
+    "a": [
+      "Interoperability, security, and speed via reuse",
+      "Blocking delivery",
+      "Cosmetic consistency only",
+      "Vendor lock‑in"
+    ],
+    "c": 0,
+    "e": "Standards enable autonomy with alignment.",
+    "tags": "Ch7 • Governance"
+  },
+  {
+    "t": "A symptom of poor governance:",
+    "a": [
+      "Duplicated apps and conflicting data definitions",
+      "Clear APIs",
+      "Shared platforms",
+      "Enterprise backlog transparency"
+    ],
+    "c": 0,
+    "e": "Redundancy and inconsistency increase costs and slow change.",
+    "tags": "Ch7 • Governance"
+  },
+  {
+    "t": "Funding model that aligns with digital is:",
+    "a": [
+      "Product‑line or platform‑based capacity funding",
+      "Only project‑by‑project annual capex",
+      "Ad‑hoc approvals",
+      "No funding constraints"
+    ],
+    "c": 0,
+    "e": "Stable capacity accelerates flow and accountability.",
+    "tags": "Ch7 • Governance"
+  },
+  {
+    "t": "Risk/Compliance should:",
+    "a": [
+      "Be embedded early as ‘enablement’ partners",
+      "Engage at the end only",
+      "Block experimentation",
+      "Own product decisions"
+    ],
+    "c": 0,
+    "e": "Shift‑left risk management improves speed and safety.",
+    "tags": "Ch7 • Governance"
+  },
+  {
+    "t": "A hallmark of tech leadership in Digital Masters:",
+    "a": [
+      "Strong IT–business partnership with shared goals",
+      "IT as order‑taker",
+      "Shadow IT everywhere",
+      "No product ownership"
+    ],
+    "c": 0,
+    "e": "Shared accountability replaces ticket‑taking.",
+    "tags": "Ch8 • Technology Leadership"
+  },
+  {
+    "t": "‘Two‑speed’ or ‘bi‑modal’ IT means:",
+    "a": [
+      "Operating stable core platforms while iterating fast on customer‑facing layers",
+      "Two CIOs always",
+      "Only legacy maintenance",
+      "Only experiments"
+    ],
+    "c": 0,
+    "e": "Protect the core and move fast on the edge.",
+    "tags": "Ch8 • Technology Leadership"
+  },
+  {
+    "t": "A ‘clean’ digital platform is characterized by:",
+    "a": [
+      "APIs, modular services, cloud elasticity, and quality data",
+      "Monoliths with tight coupling",
+      "Manual deployments only",
+      "Closed data"
+    ],
+    "c": 0,
+    "e": "Platforms are enablers for speed and analytics.",
+    "tags": "Ch8 • Technology Leadership"
+  },
+  {
+    "t": "DevOps/automation contributes primarily by:",
+    "a": [
+      "Reducing lead times and improving reliability",
+      "Replacing governance",
+      "Eliminating product thinking",
+      "Increasing manual approvals"
+    ],
+    "c": 0,
+    "e": "Automation shrinks handoffs and failure rates.",
+    "tags": "Ch8 • Technology Leadership"
+  },
+  {
+    "t": "Data leadership entails:",
+    "a": [
+      "Clear ownership, quality standards, and analytics productization",
+      "Hiding data",
+      "Only dashboards",
+      "No metadata"
+    ],
+    "c": 0,
+    "e": "Treat data as a product and asset.",
+    "tags": "Ch8 • Technology Leadership"
+  },
+  {
+    "t": "Digital skills strategy should:",
+    "a": [
+      "Blend hiring, upskilling, and sourcing partners",
+      "Rely on a single vendor",
+      "Ignore soft skills",
+      "Assume skills will emerge"
+    ],
+    "c": 0,
+    "e": "Build the workforce for continuous change.",
+    "tags": "Ch8 • Technology Leadership"
+  },
+  {
+    "t": "A KPI for platform health:",
+    "a": [
+      "Change failure rate / lead time / service reliability",
+      "Likes on internal posts",
+      "Conference badges",
+      "Ticket count only"
+    ],
+    "c": 0,
+    "e": "Adopt DORA/SRE‑style measures for flow and stability.",
+    "tags": "Ch8 • Technology Leadership"
+  },
+  {
+    "t": "Product operating model implies:",
+    "a": [
+      "Persistent, cross‑functional teams owning outcomes",
+      "Temporary project teams only",
+      "IT separate from business",
+      "Budget resets every month"
+    ],
+    "c": 0,
+    "e": "Teams own roadmaps, metrics, and value delivery.",
+    "tags": "Ch8 • Technology Leadership"
+  },
+  {
+    "t": "A sign of technical debt hurting agility:",
+    "a": [
+      "Slow change due to tightly coupled legacy systems",
+      "Faster deployments",
+      "Stable APIs",
+      "Clear test automation"
+    ],
+    "c": 0,
+    "e": "Coupling and manual work slow value flow.",
+    "tags": "Ch8 • Technology Leadership"
+  },
+  {
+    "t": "Framing the challenge starts with:",
+    "a": [
+      "Assessing current maturity and external trends",
+      "Jumping to vendor selection",
+      "Freezing budget first",
+      "Copying competitors"
+    ],
+    "c": 0,
+    "e": "Know your starting point and the landscape.",
+    "tags": "Ch9 • Frame the Challenge"
+  },
+  {
+    "t": "An executive alignment workshop should aim to:",
+    "a": [
+      "Agree on ambition, domains, and guardrails",
+      "Choose brand colors",
+      "Write job descriptions",
+      "Set office seating"
+    ],
+    "c": 0,
+    "e": "Align on the why/where/how at the top.",
+    "tags": "Ch9 • Frame the Challenge"
+  },
+  {
+    "t": "A diagnostic heatmap is useful to:",
+    "a": [
+      "Spot capability gaps across journeys, ops, and model",
+      "Replace financial plans",
+      "Set salaries",
+      "Pick office tools"
+    ],
+    "c": 0,
+    "e": "Visualize where to focus and sequence work.",
+    "tags": "Ch9 • Frame the Challenge"
+  },
+  {
+    "t": "External scanning should include:",
+    "a": [
+      "Customers, competitors, and ecosystem signals",
+      "Only tech blogs",
+      "Only internal data",
+      "HR rules"
+    ],
+    "c": 0,
+    "e": "Outside‑in perspective reduces blind spots.",
+    "tags": "Ch9 • Frame the Challenge"
+  },
+  {
+    "t": "A framing pitfall:",
+    "a": [
+      "Over‑relying on anecdotes vs. data",
+      "Using multiple datasets",
+      "Customer interviews",
+      "Market experiments"
+    ],
+    "c": 0,
+    "e": "Triangulate evidence, don’t chase stories.",
+    "tags": "Ch9 • Frame the Challenge"
+  },
+  {
+    "t": "Value case framing should connect:",
+    "a": [
+      "Outcomes to metrics and an investment thesis",
+      "Vision to slogans",
+      "Tools to logos",
+      "Budgets to calendar invites"
+    ],
+    "c": 0,
+    "e": "Tie money to measurable outcomes.",
+    "tags": "Ch9 • Frame the Challenge"
+  },
+  {
+    "t": "Sequencing should prioritize:",
+    "a": [
+      "High‑value, feasible waves that de‑risk later bets",
+      "Only the hardest items first",
+      "Random order",
+      "Lowest value items"
+    ],
+    "c": 0,
+    "e": "Build momentum and options.",
+    "tags": "Ch9 • Frame the Challenge"
+  },
+  {
+    "t": "A simple self‑assessment helps leaders:",
+    "a": [
+      "Locate themselves on the digital mastery matrix",
+      "Replace audits",
+      "Outsource vision",
+      "Settle compliance"
+    ],
+    "c": 0,
+    "e": "Use a quick survey to orient the journey.",
+    "tags": "Ch9 • Frame the Challenge"
+  },
+  {
+    "t": "Translating vision into portfolios requires:",
+    "a": [
+      "Thematic roadmaps and capacity allocation",
+      "Buying all tools now",
+      "Free projects for all",
+      "Annual capex only"
+    ],
+    "c": 0,
+    "e": "Invest deliberately across themes and platforms.",
+    "tags": "Ch10 • Focus Investment"
+  },
+  {
+    "t": "Funding for platforms should:",
+    "a": [
+      "Support sustained multi‑year build‑out",
+      "Be ad‑hoc",
+      "Be cut first",
+      "Ignore reuse"
+    ],
+    "c": 0,
+    "e": "Platforms are long‑lived assets that enable many products.",
+    "tags": "Ch10 • Focus Investment"
+  },
+  {
+    "t": "A gate to continue funding an experiment:",
+    "a": [
+      "Validated learning and traction vs. hypotheses",
+      "A good slide deck",
+      "Team enthusiasm only",
+      "Sunk costs"
+    ],
+    "c": 0,
+    "e": "Use measurable evidence to proceed or stop.",
+    "tags": "Ch10 • Focus Investment"
+  },
+  {
+    "t": "Balancing the portfolio means:",
+    "a": [
+      "Mixing near‑term value with mid/long‑term bets",
+      "All ROI within 3 months",
+      "No risky items",
+      "Only BAU"
+    ],
+    "c": 0,
+    "e": "Healthy portfolios hedge time horizons.",
+    "tags": "Ch10 • Focus Investment"
+  },
+  {
+    "t": "Vendor strategy in investment focuses on:",
+    "a": [
+      "Open standards, exit options, and capability building",
+      "Single‑vendor lock‑in",
+      "Price only",
+      "Brand popularity"
+    ],
+    "c": 0,
+    "e": "Prefer options and learning, not dependency.",
+    "tags": "Ch10 • Focus Investment"
+  },
+  {
+    "t": "A sign of over‑fragmentation in spend:",
+    "a": [
+      "Many duplicative tools and point solutions",
+      "Clear platform consolidation",
+      "Shared services",
+      "Enterprise contracts"
+    ],
+    "c": 0,
+    "e": "Consolidate where it speeds delivery and reduces cost.",
+    "tags": "Ch10 • Focus Investment"
+  },
+  {
+    "t": "KPIs for investment effectiveness include:",
+    "a": [
+      "Benefit realization and time‑to‑value",
+      "Meeting count",
+      "Story points",
+      "Tickets closed"
+    ],
+    "c": 0,
+    "e": "Measure outcomes realized, not just activity.",
+    "tags": "Ch10 • Focus Investment"
+  },
+  {
+    "t": "Scaling a pilot requires:",
+    "a": [
+      "Readiness in process, tech, skills, and governance",
+      "Just more budget",
+      "A new logo",
+      "A press release"
+    ],
+    "c": 0,
+    "e": "Ensure the operating model can handle scale.",
+    "tags": "Ch10 • Focus Investment"
+  },
+  {
+    "t": "Signals of ambition include:",
+    "a": [
+      "Visible CEO sponsorship and bold goals",
+      "Hidden memos",
+      "Only middle‑management updates",
+      "Silence"
+    ],
+    "c": 0,
+    "e": "Senior sponsorship accelerates change.",
+    "tags": "Ch11 • Mobilize the Organization"
+  },
+  {
+    "t": "Behavioral change sticks when:",
+    "a": [
+      "Incentives and measures reinforce the new way",
+      "Only training is offered",
+      "Emails announce it",
+      "Policies are unchanged"
+    ],
+    "c": 0,
+    "e": "Align rewards and performance systems with new behaviors.",
+    "tags": "Ch11 • Mobilize the Organization"
+  },
+  {
+    "t": "Scaling new ways of working often uses:",
+    "a": [
+      "Playbooks and enablement squads",
+      "One‑off workshops",
+      "Procurement only",
+      "Random tips"
+    ],
+    "c": 0,
+    "e": "Codify methods and send helpers to teams.",
+    "tags": "Ch11 • Mobilize the Organization"
+  },
+  {
+    "t": "Role clarity during mobilization is achieved via:",
+    "a": [
+      "Operating model and RACI/RAPID clarity",
+      "Inspirational posters",
+      "Slogans",
+      "New titles only"
+    ],
+    "c": 0,
+    "e": "Decision rights and handoffs reduce friction.",
+    "tags": "Ch11 • Mobilize the Organization"
+  },
+  {
+    "t": "Culture evolution is supported by:",
+    "a": [
+      "Symbols, stories, and repeated rituals",
+      "A single town‑hall",
+      "Tool migration alone",
+      "Private documents"
+    ],
+    "c": 0,
+    "e": "Cultural artifacts make values tangible.",
+    "tags": "Ch11 • Mobilize the Organization"
+  },
+  {
+    "t": "An early‑win factory is:",
+    "a": [
+      "A pipeline of visible, valuable wins to build momentum",
+      "A physical plant",
+      "An HR program",
+      "A finance ledger"
+    ],
+    "c": 0,
+    "e": "Small wins compound belief and funding.",
+    "tags": "Ch11 • Mobilize the Organization"
+  },
+  {
+    "t": "Talent moves that help mobilization:",
+    "a": [
+      "Appointing digital champions and rotating leaders through squads",
+      "Freezing roles",
+      "Only external hires",
+      "Ignoring managers"
+    ],
+    "c": 0,
+    "e": "Spread skills and ownership.",
+    "tags": "Ch11 • Mobilize the Organization"
+  },
+  {
+    "t": "A smell test for mobilization health is:",
+    "a": [
+      "Frontline stories of better work and outcomes",
+      "Slide count in reviews",
+      "Budget size",
+      "Number of Slack channels"
+    ],
+    "c": 0,
+    "e": "Listen for real impact in daily work.",
+    "tags": "Ch11 • Mobilize the Organization"
+  },
+  {
+    "t": "Sustaining change requires building:",
+    "a": [
+      "Foundation skills, incentives, and continuous monitoring",
+      "A single dashboard",
+      "A rebrand",
+      "A new office"
+    ],
+    "c": 0,
+    "e": "Capabilities, aligned rewards, and measurement keep gains.",
+    "tags": "Ch12 • Sustain the Change"
+  },
+  {
+    "t": "A sign the change is sticking:",
+    "a": [
+      "Run‑rate benefits appear in P&L and KPIs",
+      "Only anecdotes",
+      "Annual slogans",
+      "New tool adoption without value"
+    ],
+    "c": 0,
+    "e": "Look for persistent financial and operational impact.",
+    "tags": "Ch12 • Sustain the Change"
+  },
+  {
+    "t": "To avoid backsliding, leaders should:",
+    "a": [
+      "Embed new ways into governance and budgeting cycles",
+      "Hope for the best",
+      "Freeze all change",
+      "Outsource accountability"
+    ],
+    "c": 0,
+    "e": "Bake the practices into normal management rhythms.",
+    "tags": "Ch12 • Sustain the Change"
+  },
+  {
+    "t": "Capability academies help by:",
+    "a": [
+      "Providing ongoing, role‑based learning paths",
+      "Replacing all hiring",
+      "Running one bootcamp",
+      "Eliminating on‑the‑job learning"
+    ],
+    "c": 0,
+    "e": "Learning becomes continuous and contextual.",
+    "tags": "Ch12 • Sustain the Change"
+  },
+  {
+    "t": "Refreshing the roadmap means:",
+    "a": [
+      "Regularly revisiting assumptions and reprioritizing",
+      "Locking plans for 5 years",
+      "Ignoring signals",
+      "Keeping all items"
+    ],
+    "c": 0,
+    "e": "Adaptation is part of sustaining.",
+    "tags": "Ch12 • Sustain the Change"
+  },
+  {
+    "t": "A sustainability KPI for the transformation engine:",
+    "a": [
+      "Cycle time from idea → value",
+      "Poster count",
+      "Emails sent",
+      "Number of committees"
+    ],
+    "c": 0,
+    "e": "Measure how fast value is repeatedly delivered.",
+    "tags": "Ch12 • Sustain the Change"
+  },
+  {
+    "t": "Tech debt management should be:",
+    "a": [
+      "A funded, visible backlog with guardrails",
+      "Ad‑hoc when outages happen",
+      "Deferred indefinitely",
+      "A hidden task"
+    ],
+    "c": 0,
+    "e": "Plan and pay down debt systematically.",
+    "tags": "Ch12 • Sustain the Change"
+  },
+  {
+    "t": "When teams plateau, leaders should:",
+    "a": [
+      "Rotate challenges, refresh coaching, and raise the bar",
+      "Cut retrospectives",
+      "Ignore metrics",
+      "Freeze headcount only"
+    ],
+    "c": 0,
+    "e": "Keep the flywheel turning with new opportunities.",
+    "tags": "Ch12 • Sustain the Change"
+  }
+];
+
+    const quizEl = document.getElementById('quiz');
+    const scoreEl = document.getElementById('score');
+    const totalEl = document.getElementById('total');
+    const resultEl = document.getElementById('result');
+    const bar = document.getElementById('bar');
+    const meta = document.getElementById('meta');
+    const chapterFilter = document.getElementById('chapterFilter');
+
+    function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; }
+
+    let questions = [];
+    let filtered = [];
+
+    function render(){
+      quizEl.innerHTML='';
+      filtered.forEach((q,qi)=>{
+        const box = document.createElement('div'); box.className='q';
+        const tags = `<div class="tags">${q.tags||''}</div>`;
+        box.innerHTML = `<h3>${qi+1}. ${q.t}</h3>`+tags;
+        q.a.forEach((opt,oi)=>{
+          const id=`q${qi}_o${oi}`;
+          const row=document.createElement('div'); row.className='opt';
+          row.innerHTML=`<input type="radio" name="q${qi}" id="${id}" value="${oi}"><label for="${id}">${opt}</label>`;
+          box.appendChild(row);
+        });
+        const ex=document.createElement('div'); ex.className='ex hidden'; ex.textContent='Why: '+q.e; box.appendChild(ex);
+        quizEl.appendChild(box);
+      });
+      totalEl.textContent = filtered.length;
+      updateMeta();
+    }
+
+    function updateMeta(){
+      const answered = [...quizEl.querySelectorAll('.opt input:checked')].length;
+      const total = filtered.length;
+      meta.textContent = `Answered ${answered}/${total}`;
+      bar.style.width = (total? (answered/total*100):0)+'%';
+    }
+
+    function start(){
+      // deep copy and shuffle answers inside each question (keep correct index mapping)
+      questions = JSON.parse(JSON.stringify(QUESTIONS)).map(q=>{
+        const pairs = q.a.map((txt,i)=>({txt,i}));
+        shuffle(pairs);
+        const a = pairs.map(p=>p.txt);
+        const c = pairs.findIndex(p=>p.i===q.c);
+        return {...q,a,c};
+      });
+      shuffle(questions);
+      applyFilter();
+      resultEl.classList.add('hidden');
+      scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function applyFilter(){
+      const f = chapterFilter.value;
+      filtered = (f==='*') ? [...questions] : questions.filter(q=>q.tags && q.tags.startsWith(f));
+      render();
+      buildFilterOptions(); // keep options consistent if tags changed
+    }
+
+    function submit(){
+      let score=0;
+      [...quizEl.querySelectorAll('.q')].forEach((qEl,qi)=>{
+        const chosen = qEl.querySelector('input:checked');
+        const opts = [...qEl.querySelectorAll('.opt')];
+        opts.forEach((row,i)=>{
+          row.classList.remove('correct','wrong');
+          if(i===filtered[qi].c) row.classList.add('correct');
+        });
+        if(chosen){
+          const val = +chosen.value;
+          if(val===filtered[qi].c){score++;}else{opts[val].classList.add('wrong');}
+          qEl.querySelector('.ex').classList.remove('hidden');
+        }
+      });
+      scoreEl.textContent = score;
+      resultEl.classList.remove('hidden');
+      updateMeta();
+    }
+
+    function showAnswers(){
+      [...quizEl.querySelectorAll('.q')].forEach((qEl,qi)=>{
+        const opts = [...qEl.querySelectorAll('.opt')];
+        opts.forEach((row,i)=>{
+          row.classList.remove('correct','wrong');
+          if(i===filtered[qi].c) row.classList.add('correct');
+        });
+        qEl.querySelector('.ex').classList.remove('hidden');
+      });
+    }
+
+    function reset(){
+      [...quizEl.querySelectorAll('.q')].forEach(qEl=>{
+        qEl.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
+        qEl.querySelectorAll('.opt').forEach(o=>o.classList.remove('correct','wrong'));
+        qEl.querySelector('.ex').classList.add('hidden');
+      });
+      resultEl.classList.add('hidden');
+      updateMeta();
+    }
+
+    function buildFilterOptions(){
+      const tags = Array.from(new Set(QUESTIONS.map(q=>q.tags && q.tags.split(' • ')[0]).filter(Boolean))).sort();
+      const current = chapterFilter.value;
+      chapterFilter.innerHTML = '<option value="*">All chapters</option>' + tags.map(t=>`<option value="${t}">${t}</option>`).join('');
+      chapterFilter.value = current || '*';
+    }
+
+    quizEl.addEventListener('change',updateMeta);
+    document.getElementById('btnStart').onclick = start;
+    document.getElementById('btnSubmit').onclick = submit;
+    document.getElementById('btnShowAns').onclick = showAnswers;
+    document.getElementById('btnReset').onclick = reset;
+    chapterFilter.onchange = applyFilter;
+
+    buildFilterOptions();
+    start();
+  </script>
+</body>
+</html>
